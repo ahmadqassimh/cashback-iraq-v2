@@ -22,6 +22,8 @@ GoRouter buildRouter(AppState state) {
       final isAuthRoute = loc == '/login' || loc == '/signup' || loc == '/onboarding' || loc == '/splash';
 
       if (state.booting) return loc == '/splash' ? null : '/splash';
+      // بعد انتهاء الإقلاع لا نبقى على شاشة البداية أبداً.
+      if (loc == '/splash') return signedIn ? '/home' : '/login';
       if (!signedIn) {
         if (isAuthRoute) return null;
         return '/login';
