@@ -1,24 +1,16 @@
-# كاش باك العراق — Cashback IQ
+# cashback_iq
 
-تطبيق استرداد الكاش باك للمتاجر العراقية، مبني بـ Flutter + Supabase.
+A new Flutter project.
 
-## التشغيل
+## Getting Started
 
-```bash
-flutter pub get
-flutter run -d chrome
-```
+This project is a starting point for a Flutter application.
 
-## البنية
+A few resources to get you started if this is your first Flutter project:
 
-- `lib/app` — الثيم، التوجيه، الحالة العامة، الهيكل
-- `lib/core` — الإعدادات، التنسيق، الأخطاء، المكوّنات المشتركة
-- `lib/data` — النماذج، المصادقة، طبقة الـAPI
-- `lib/features` — شاشات العميل، التاجر، الإدارة
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
 
-## الاختبارات
-
-```bash
-flutter analyze
-flutter test
-```
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
