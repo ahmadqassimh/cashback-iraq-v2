@@ -1,16 +1,54 @@
-# cashback_iq
+# كاش باك العراق — Cashback IQ (v2)
 
-A new Flutter project.
+إعادة بناء كاملة من الصفر لتطبيق استرداد الكاش باك للمتاجر العراقية، بـ **Flutter + Supabase**.
 
-## Getting Started
+- **المعاينة (ويب):** https://static.teamily.ai/sites/fe972af2-cfdf-43a1-9c20-173bf16718db/webpages/cashback-iraq-v2-preview/index.html
+- **المستودع:** https://github.com/ahmadqassimh/cashback-iraq-v2
 
-This project is a starting point for a Flutter application.
+## التشغيل
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter run -d chrome
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## البنية
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+  app/        الثيم، التوجيه (go_router)، الحالة العامة، الهيكل بشريط تنقل
+  core/       الإعدادات (env)، التنسيق العربي، تحويل الأخطاء، مكوّنات مشتركة
+  data/       النماذج، المصادقة (هاتف → بريد داخلي)، طبقة الـAPI
+  features/
+    auth/       البداية، التعريف، الدخول، التسجيل، تغيير كلمة المرور
+    discovery/  الرئيسية، المتاجر، البحث، تفاصيل المتجر، العروض، المفضلة
+    invoices/   رفع فاتورة، قائمة الفواتير، التفاصيل، التقييم
+    wallet/     الرصيد، الحركات، طلب سحب، طلبات السحب
+    account/    الملف، الإشعارات، الدعم بتذاكر ومحادثة، السياسات، الإعدادات
+    merchant/   لوحة المتجر، مراجعة الفواتير
+    admin/      لوحة الإدارة، الفواتير، المتاجر، المستخدمون، التقييمات،
+                السحب، التصنيفات، العروض، الإعدادات، سجل التدقيق
+```
+
+## المبادئ
+
+- **مفتاح anon فقط** في التطبيق؛ لا يوجد أي مفتاح خدمة في الكود.
+- **RLS** في قاعدة البيانات هو خط الدفاع: كل شاشة إدارية أو تاجر تفشل بأمان
+  برسالة «ليس لديك صلاحية» إن لم يكن الدور مطابقاً.
+- **عربي RTL** بالكامل، خط Cairo، وثيم فاتح/داكن/نظام.
+- أخطاء الخادم تُترجم إلى رسائل عربية مفهومة (`core/errors.dart`).
+
+## التحقق
+
+```bash
+flutter analyze   # 0 errors
+flutter test      # 11 tests
+flutter build web --release
+```
+
+## ملاحظات
+
+- تسجيل الدخول يستخدم نمط البريد الداخلي `p<phone>@cashbackiq.app` المطابق
+  للمشروع الحيّ.
+- شاشات الإدارة والتاجر تتطلب حساباً بدور `admin` / `merchant`؛ حساب العميل
+  يرى رسالة صلاحية كما هو مصمم.
